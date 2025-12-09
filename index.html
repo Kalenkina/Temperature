@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Температураға қарай киім таңдау</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #205580, #898989);
+      color: #e6eef8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      width: 330px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2563eb;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #9ec9ff;
+      min-height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="card">
+  <h2>Киім таңдау алгоритмі</h2>
+
+  <label>Температураны енгіз (°C):</label><br>
+  <input type="number" id="temp" placeholder="Мысалы: 15">
+
+  <button onclick="checkTemp()">Тексеру</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function checkTemp() {
+    const T = parseFloat(document.getElementById("temp").value);
+    const result = document.getElementById("result");
+
+    if (isNaN(T)) {
+      result.textContent = "Температураны дұрыс енгіз.";
+      return;
+    }
+
+    if (T > 20) {
+      result.textContent = "Жеңіл киім кию.";
+    } else if (T > 10) {
+      result.textContent = "Жеңіл күртеше кию.";
+    } else if (T > 0) {
+      result.textContent = "Қалың күртеше кию.";
+    } else {
+      result.textContent = "Жылы киімдер: пальто, бас киім кию.";
+    }
+  }
+</script>
+</body>
+</html>
